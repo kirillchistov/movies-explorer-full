@@ -23,9 +23,10 @@ const MoviesCard = ({ onSave, isMovieSaved, deleteSaved, card }) => {
           : 'element__bookmark_empty'
       } link`;
 
+  //  url постера начинается с «/», база тоже заканчивается на «/» — склеиваем без дубля  //
   const imageSource = allMoviesPage
-    ? `${BASEMOVIE}${card.image.url}`
-    : card.image;
+    ? new URL(card.image.url, BASEMOVIE).href
+    : String(card.image).replace(/([^:])\/{2,}/g, '$1/');
 
   //  Приводим хронометраж к формату "чч:мм" //
   const duration = () => {
